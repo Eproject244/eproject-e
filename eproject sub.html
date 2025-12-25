@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CERA Complete Website</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+section{
+  padding:100px 70px;
+}
+
+/* TOP NAV */
+.top-nav{
+  background:#000;
+  color:#fff;
+  height:55px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding:0 60px;
+  font-size:18px;
+}
+.top-nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:25px;
+}
+
+/* MAIN NAV */
+.main-nav{
+  background:#8e8e8e;
+  height:95px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-right:60px;
+}
+.logo-box{
+  background:#0056ff;
+  color:#fff;
+  height:100%;
+  padding:0 45px;
+  display:flex;
+  align-items:center;
+  font-size:40px;
+  font-weight:bold;
+}
+.nav-center{
+  color:#fff;
+  font-size:20px;
+  letter-spacing:2px;
+}
+.nav-icons i{
+  color:#fff;
+  font-size:20px;
+  margin-left:30px;
+}
+
+/* HERO */
+.hero{
+  height:70vh;
+  background:url("https://images.unsplash.com/photo-1584622650111-993a426fbf0a") center/cover no-repeat;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+}
+.hero-content{
+  position:relative;
+  color:#fff;
+  text-align:center;
+}
+.hero-content h1{
+  font-size:56px;
+  letter-spacing:3px;
+  margin-bottom:20px;
+}
+.hero-content p{
+  letter-spacing:2px;
+}
+
+/* BREADCRUMB */
+.breadcrumb{
+  padding:25px 70px;
+  color:#888;
+  font-size:16px;
+}
+
+/* PRODUCT CATEGORIES */
+.product-heading{
+  text-align:center;
+  font-size:36px;
+  color:#0056ff;
+  margin-bottom:20px;
+}
+.categories{
+  max-width:1300px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+.cat-card{
+  height:380px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  padding:35px;
+}
+.cat-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+}
+.cat-card span{
+  position:relative;
+  color:#fff;
+  font-size:26px;
+  font-weight:normal;
+}
+
+/* INFO */
+.hr{
+  height:4px;
+  width:100%;
+  background:#000;
+  margin-bottom:50px;
+}
+.info{
+  max-width:1200px;
+  margin:auto;
+}
+.info h2{
+  font-size:30px;
+  margin-bottom:25px;
+}
+.info p{
+  line-height:1.9;
+  margin-bottom:15px;
+}
+.info a{
+  color:#0056ff;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+/* INSPIRATION CARDS (BIG) */
+.inspiration h2{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:80px;
+  font-weight: normal;
+}
+.cards{
+  max-width:1400px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:50px;
+}
+.card{
+  height:600px;
+  background:#fff;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  padding:35px;
+  display:flex;
+  flex-direction:column;
+}
+.card img{
+  height:300px;
+  width:100%;
+  object-fit:cover;
+  margin-bottom:25px;
+}
+.card h3{
+  font-size:22px;
+  margin-bottom:20px;
+}
+.card p{
+  line-height:1.8;
+  font-size:15px;
+}
+.more-btn{
+  text-align:center;
+  margin-top:70px;
+}
+.more-btn button{
+  padding:18px 60px;
+  background:#fff;
+  border:2px solid #000;
+  font-size:16px;
+}
+.more-btn button:hover{
+  background:#0056ff;
+  color:#fff;
+}
+
+/* GET IN TOUCH (NO GAP BETWEEN CARDS) */
+.get-touch{
+  text-align:center;
+}
+.get-touch h2{
+  color:#0056ff;
+  margin-bottom:10px;
+  font-size: 33px;
+  font-family: 33px;
+  font-weight: normal;
+
+}
+.touch-cards{
+  display:flex;
+  justify-content:center;
+}
+.touch-card{
+  width:420px;
+  height:380px;
+  background:#ccc;
+  padding:50px 40px;
+  border-right:1px solid #ccc;
+}
+.touch-card:last-child{
+  border-right:none;
+}
+.touch-card:hover{
+  background:#fff;
+}
+.touch-card h3{
+  font-size:22px;
+  margin-bottom:25px;
+}
+.touch-card h4{
+  font-size:15px;
+  margin-bottom:40px;
+}
+.touch-card button{
+  padding:14px 40px;
+  background:#fff;
+  border:1px solid #000;
+}
+.touch-card button:hover{
+  background:#0056ff;
+  color:#fff;
+}
+
+/* FOOTER (FULL & CONTENT) */
+footer{
+  min-height:100vh;
+  background:#000;
+  color:#fff;
+  padding:120px 80px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:60px;
+}
+.footer-grid h3{
+  margin-bottom:25px;
+}
+.footer-grid p,
+.footer-grid a{
+  color:#ccc;
+  font-size:14px;
+  line-height:1.9;
+  text-decoration:none;
+}
+.footer-icons{
+  text-align:center;
+  margin-top:80px;
+}
+.footer-icons i{
+  font-size:34px;
+  margin:0 18px;
+}
+.footer-icons i:hover{
+  color:#0056ff;
+}
+.footer-bottom{
+  text-align:center;
+  margin-top:50px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-nav">
+  <a href="#">Our Brands</a>
+  <a href="#">Get In Touch</a>
+  <a href="#">About Us</a>
+  <a href="#">Inspiration</a>
+</div>
+
+<div class="main-nav">
+  <div class="logo-box">CERA</div>
+  <div class="nav-center">BATHROOMS & TILES</div>
+  <div class="nav-icons">
+    <i class="fa fa-search"></i>
+    <i class="fa fa-user"></i>
+    <i class="fa fa-cart-shopping"></i>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>FAUCETS & SHOWERS</h1>
+    <p>ENRICH YOUR SPACE WITH FAUCETS AND SHOWERS</p>
+  </div>
+</div>
+
+<div class="breadcrumb">CERA | Faucets & Showers</div>
+
+<section>
+  <div class="product-heading">PRODUCT CATEGORIES</div>
+  <div class="categories">
+    <div class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1542855368-ca6ea825bca2?q=80&w=799&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"><span>Faucets</span></div>
+    <div class="cat-card" style="background-image:url('https://www.millers-va.com/wp-content/uploads/2019/08/Top_Rated_Shower_Heads_1600x.jpg')"><span>Showers</span></div>
+    <div class="cat-card" style="background-image:url('https://www.fossahome.com/cdn/shop/files/fossa-home-health-faucet-complete-set-fossa-magnetic-health-faucet-bidet-sprayer-for-toilet-and-bathroom-with-1-mtr-hose-pipe-and-magnet-holder-silver-50245253234872.png?v=1747847762')"><span>Health Faucets</span></div>
+    <div class="cat-card" style="background-image:url('https://static.fibre2fashion.com//articleresources/images/71/7074/SAdobeStock_247321133_Small.jpg')"><span>Accessories</span></div>
+  </div>
+</section>
+
+<section class="info">
+  <div class="hr"></div>
+  <h2>Design That Flows: Discover India's Best Faucets & Showers</h2>
+  <p>Welcome to CERA’s Faucets and Showers collection where premium design meets functionality.</p>
+  <p>From rain showers to smart fittings, every product is engineered for comfort and durability.</p>
+  <p>Upgrade your bathroom into a modern luxurious space with CERA innovations.</p>
+  <a href="#">Read More</a>
+</section>
+
+<section class="inspiration">
+  <h2>Find new inspiration with our tips, ideas and more</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea">
+      <h3>Electric Toilet</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora exercitationem numquam optio atque.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+      <h3>Kitchen Sink</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora exercitationem numquam optio atque.</p>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXMzHQ1lusDUoCrdNNOgTHZ9Alk4nm5gFJuQ&s">
+      <h3>Tiles Kitchen & Bathroom</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora exercitationem numquam optio atque.</p>
+    </div>
+  </div>
+  <div class="more-btn"><button>MORE IDEA</button></div>
+</section>
+
+<section class="get-touch">
+  <div class="hr"></div>
+  <h2>Get In Touch</h2>
+  <div class="touch-cards">
+    <div class="touch-card">
+      <h3>Visit a CERA Style Studio</h3>
+      <h4>Explore complete range</h4>
+      <button>VIEW LOCATION</button>
+    </div>
+    <div class="touch-card">
+      <h3>Dealer Locator</h3>
+      <h4>Find nearest dealer</h4>
+      <button>VIEW LOCATION</button>
+    </div>
+    <div class="touch-card">
+      <h3>Customer Support</h3>
+      <h4>We are here to help</h4>
+      <button>CONTACT US</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>About CERA</h3>
+      <p>CERA is India’s leading brand in bathroom and kitchen solutions with innovation and quality.</p>
+    </div>
+    <div>
+      <h3>Products</h3>
+      <a href="#">Faucets</a><br>
+      <a href="#">Showers</a><br>
+      <a href="#">Sanitaryware</a><br>
+      <a href="#">Tiles</a>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <a href="#">Contact Us</a><br>
+      <a href="#">FAQs</a><br>
+      <a href="#">Warranty</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>Email: care@cera-india.com</p>
+      <p>Phone: +91 12345 67890</p>
+    </div>
+  </div>
+
+  <div class="footer-icons">
+    <i class="fab fa-instagram"></i>
+    <i class="fab fa-facebook"></i>
+    <i class="fab fa-youtube"></i>
+    <i class="fab fa-x-twitter"></i>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 CERA. All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>
